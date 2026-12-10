@@ -1,4 +1,6 @@
 package nl.tudelft.jpacman.level;
+import static org.assertj.core.api.Assertions.assertThat;
+
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,7 +30,11 @@ class ScoreTest {
      */
     @Test
     void testInitialPoints() {
-        // TODO
+        // Act
+        int points = score.getPoints();
+
+        //Assert
+        assertThat(points).isEqualTo(0);
     }
 
     /**
@@ -36,7 +42,13 @@ class ScoreTest {
      */
     @Test
     void testAddPoints() {
-        // TODO
+        // Act
+        score.addPoints(10);
+
+        int points = score.getPoints();
+
+        // Assert
+        assertThat(points).isEqualTo(10);
     }
 
     /**
@@ -44,7 +56,14 @@ class ScoreTest {
      */
     @Test
     void testAddPointsTwice() {
-        // TODO
+        // Act
+        score.addPoints(10);
+        score.addPoints(5);
+
+        int points = score.getPoints();
+
+        // Assert
+        assertThat(points).isEqualTo(15);
     }
 
     /**
@@ -52,6 +71,13 @@ class ScoreTest {
      */
     @Test
     void testAddNegativePoints() {
-        // TODO
+        // Act
+        score.addPoints(-10);
+        int points = score.getPoints();
+
+
+
+        // Assert
+        assertThat(points).isEqualTo(-10);
     }
 }
